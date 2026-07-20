@@ -1,0 +1,74 @@
+﻿<Window x:Name="TheMainWindow" 
+        x:Class="FFmpeg_eac3_Conversion_Tool.MainWindow" 
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+        xmlns:local="clr-namespace:FFmpeg_eac3_Conversion_Tool"
+        mc:Ignorable="d" Title="{Binding ElementName=LabelTitle, Path=Content, Mode=OneWay, UpdateSourceTrigger=PropertyChanged}" 
+        WindowStartupLocation="CenterScreen"
+        WindowState="Normal" 
+        WindowStyle="SingleBorderWindow"
+        Height="600"
+        Width="800"
+        HorizontalContentAlignment="Stretch" 
+        VerticalContentAlignment="Stretch">
+    <Grid>
+        <Grid.Resources>
+            <SolidColorBrush x:Key="TextBox.Background" Color="#FFF7F7F7" />
+        </Grid.Resources>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="10*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="25*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="10*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="30*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="5*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="20*" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="15" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="15" />
+        </Grid.ColumnDefinitions>
+        <Label x:Name="LabelTitle" Content="FFmpeg Conversion Tool" Grid.Row="1" Grid.Column="1" FontFamily="Times New Roman" FontSize="40" FontWeight="Bold" FontStyle="Normal" HorizontalAlignment="Left" VerticalAlignment="Center" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
+        <Grid Grid.Row="3" Grid.Column="1" AllowDrop="True">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Label x:Name="LabelFileName" Content=".eac3 Filename:" Grid.Column="0" FontFamily="Arial" FontSize="18" FontWeight="Bold" FontStyle="Normal" HorizontalAlignment="Left" VerticalAlignment="Center" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
+            <TextBox x:Name="TextBoxFileName" Text="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Window}}, Path=GlobalVariables.eac3FileName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" AllowDrop="True" Drop="TextBoxFileName_Drop" Grid.Column="1" IsReadOnly="True" TextWrapping="NoWrap" FontFamily="Trebuchet MS" FontSize="14" FontWeight="Regular" FontStyle="Normal" Background="{StaticResource TextBox.Background}" VerticalContentAlignment="Center" HorizontalContentAlignment="Left" PreviewDragOver="TextBoxFileName_PreviewDragOver" />
+            <Button x:Name="ButtonOpen" Content="Open" Margin="10,0,0,0" Padding="10,0,10,0" Grid.Column="2" Click="ButtonOpen_Click" />
+        </Grid>
+        <Grid Grid.Row="5" Grid.Column="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Label x:Name="LabelBitDepth" Content="Bit Depth:" Grid.Column="1" FontFamily="Arial" FontSize="18" FontWeight="Bold" FontStyle="Normal" HorizontalAlignment="Left" VerticalAlignment="Center" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
+            <ComboBox x:Name="ComboBoxBitDepth" Grid.Column="2" FontFamily="Trebuchet MS" FontSize="14" FontWeight="Regular" FontStyle="Normal" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" SelectionChanged="ComboBoxes_SelectionChanged">
+                <ComboBoxItem Content="16 Bit" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" />
+                <ComboBoxItem Content="24 Bit" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" IsSelected="True" />
+                <ComboBoxItem Content="32 Bit" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" />
+            </ComboBox>
+            <Label x:Name="LabelNumberOfChannels" Content="Number Of Channels:" Grid.Column="4" FontFamily="Arial" FontSize="18" FontWeight="Bold" FontStyle="Normal" HorizontalAlignment="Left" VerticalAlignment="Center" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
+            <ComboBox x:Name="ComboBoxNumberOfChannels" Grid.Column="5" FontFamily="Trebuchet MS" FontSize="14" FontWeight="Regular" FontStyle="Normal" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" SelectionChanged="ComboBoxes_SelectionChanged">
+                <ComboBoxItem Content="5.1 Channels" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" IsSelected="True" />
+                <ComboBoxItem Content="7.1 Channels" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" />
+            </ComboBox>
+        </Grid>
+        <TextBox x:Name="TextBoxFormula" Text="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Window}}, Path=GlobalVariables.FinalCode, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Grid.Row="7" Grid.Column="1" TextWrapping="Wrap" MinHeight="250" FontFamily="Segoe UI" FontSize="16" FontWeight="Medium" FontStyle="Normal" BorderThickness="1" BorderBrush="Black" VerticalContentAlignment="Top" HorizontalContentAlignment="Left"></TextBox>
+        <Button x:Name="ButtonRunConversion" Content="Run Conversion" Margin="10,0,0,0" Padding="10,0,10,0" Grid.Row="9" Grid.Column="1" Height="{Binding ElementName=ButtonOpen, Path=ActualHeight, Mode=OneWay, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Center" VerticalAlignment="Center" Click="ButtonRunConversion_Click" />
+    </Grid>
+</Window> 
